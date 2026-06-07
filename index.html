@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CandyBodyShop – Твій ритуал догляду</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --cream: #FAF7F4;
+      --warm-white: #FFFFFF;
+      --nude: #EFE4D8;
+      --blush: #E8C4B4;
+      --rose: #C98B7A;
+      --rose-dark: #A8705F;
+      --graphite: #2C2C2A;
+      --mid-gray: #6B6865;
+      --light-gray: #B8B5B0;
+      --border: rgba(44, 44, 42, 0.1);
+
+      --space-xs: 8px;
+      --space-sm: 16px;
+      --space-md: 24px;
+      --space-lg: 48px;
+      --space-xl: 80px;
+      --space-2xl: 120px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--graphite);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, h4, h5, h6, .display-font {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 var(--space-md);
+    }
+
+    .section-spacing {
+      padding: var(--space-2xl) 0;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .header-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      line-height: 1;
+      width: fit-content;
+    }
+
+    .brand-logo .main-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-logo .sub-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.6em;
+      margin-right: -0.6em;
+      margin-top: 2px;
+    }
+
+    .header-logo {
+      color: var(--graphite);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--rose);
+    }
+
+    .header-icons {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .icon-btn {
+      position: relative;
+      color: var(--graphite);
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      color: var(--rose);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      background: var(--rose);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Sub Nav Strip */
+    .header-strip {
+      display: flex;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-lg);
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    
+    .header-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-pill {
+      font-size: 14px;
+      padding: 6px 16px;
+      border-radius: 100px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      color: var(--graphite);
+    }
+
+    .strip-pill:hover, .strip-pill.active {
+      background: var(--rose);
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      min-height: 90vh;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-image-area {
+      width: 55%;
+      background: linear-gradient(160deg, #EFE4D8 0%, #E8C4B4 50%, #D4A090 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-area span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-content {
+      width: 45%;
+      padding: var(--space-xl) var(--space-2xl);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--cream);
+    }
+
+    .hero-title {
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: var(--space-md);
+      white-space: pre-line;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: var(--mid-gray);
+      margin-bottom: var(--space-lg);
+      line-height: 1.6;
+      max-width: 400px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-dark);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--rose);
+      color: var(--rose);
+      padding: 13px 32px; /* 1px less to adjust for border */
+      border-radius: 100px;
+      font-size: 15px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    .trust-badges {
+      display: flex;
+      gap: var(--space-md);
+      color: var(--mid-gray);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .trust-badges span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Typography Utilities */
+    .section-title {
+      font-size: 40px;
+      font-weight: 400;
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: var(--space-lg);
+    }
+
+    .link-more {
+      color: var(--rose);
+      font-size: 15px;
+      transition: color 0.2s ease;
+    }
+
+    .link-more:hover {
+      color: var(--rose-dark);
+    }
+
+    /* Category Strip */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-md);
+    }
+
+    .category-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+
+    .category-bg {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--nude), var(--blush));
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: var(--rose);
+      opacity: 0;
+      mix-blend-mode: multiply;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    .category-card:hover .category-bg {
+      transform: scale(1.04);
+    }
+
+    .category-card:hover .category-overlay {
+      opacity: 0.2;
+    }
+
+    .category-label {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      font-size: 28px;
+      color: var(--graphite);
+      z-index: 2;
+    }
+
+    /* Product Scroller */
+    .product-scroller {
+      display: flex;
+      gap: var(--space-md);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: var(--space-sm);
+    }
+
+    .product-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .product-card {
+      flex: 0 0 280px;
+      background: var(--warm-white);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(44, 44, 42, 0.03);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(44, 44, 42, 0.08);
+    }
+
+    .product-image-container {
+      height: 260px;
+      background: linear-gradient(135deg, var(--nude), var(--blush));
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .product-image-container span {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      color: white;
+      font-size: 16px;
+    }
+
+    .badge-hit {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--graphite);
+      color: white;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-weight: 500;
+      z-index: 2;
+    }
+
+    .btn-wishlist {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--light-gray);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      transition: color 0.2s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .btn-wishlist:hover {
+      color: var(--rose);
+      transform: scale(1.05);
+    }
+
+    .product-brand {
+      font-size: 11px;
+      color: var(--light-gray);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      flex-grow: 1;
+    }
+
+    .product-rating {
+      color: var(--rose);
+      font-size: 12px;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .product-price {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .btn-cart {
+      background: var(--rose);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover .btn-cart {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Consultation Block */
+    .consultation-block {
+      background: var(--nude);
+      border-radius: 24px;
+      margin: var(--space-xl) 0;
+      display: flex;
+      overflow: hidden;
+    }
+
+    .consultation-text {
+      width: 50%;
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .consultation-eyebrow {
+      font-size: 12px;
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 500;
+      margin-bottom: var(--space-sm);
+    }
+
+    .consultation-title {
+      font-size: 48px;
+      line-height: 1.1;
+      margin-bottom: var(--space-md);
+      white-space: pre-line;
+      color: var(--graphite);
+    }
+
+    .consultation-desc {
+      font-size: 15px;
+      color: var(--mid-gray);
+      margin-bottom: var(--space-lg);
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    .consultation-visual {
+      width: 50%;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .consultation-visual span {
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.9);
+      font-style: italic;
+    }
+
+    /* Brands */
+    .brands-scroller {
+      display: flex;
+      gap: var(--space-md);
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: var(--space-sm);
+    }
+
+    .brands-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brand-card {
+      flex: 0 0 160px;
+      height: 80px;
+      background: var(--warm-white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 12px rgba(44, 44, 42, 0.03);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(44, 44, 42, 0.06);
+    }
+
+    /* Benefits Section */
+    .benefits-wrapper {
+      background: var(--warm-white);
+      padding: var(--space-xl) 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: var(--space-2xl) 0;
+    }
+    
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .benefit-item {
+      text-align: center;
+      padding: 0 var(--space-sm);
+    }
+
+    .benefit-icon {
+      font-size: 32px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .benefit-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .benefit-desc {
+      font-size: 13px;
+      color: var(--mid-gray);
+      line-height: 1.5;
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .review-card {
+      background: var(--warm-white);
+      border-radius: 16px;
+      padding: var(--space-lg);
+      box-shadow: 0 4px 24px rgba(44, 44, 42, 0.03);
+    }
+
+    .review-stars {
+      color: var(--rose);
+      font-size: 16px;
+      margin-bottom: var(--space-sm);
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: var(--space-lg);
+    }
+
+    .review-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--nude);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--mid-gray);
+      font-size: 12px;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Blog */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-md);
+    }
+
+    .blog-card {
+      cursor: pointer;
+    }
+
+    .blog-image {
+      background: var(--nude);
+      aspect-ratio: 4/3;
+      border-radius: 16px;
+      margin-bottom: var(--space-sm);
+      transition: transform 0.4s ease;
+    }
+
+    .blog-card:hover .blog-image {
+      transform: scale(1.02);
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: 12px;
+    }
+
+    .blog-tag {
+      background: var(--rose);
+      color: white;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .blog-date {
+      font-size: 12px;
+      color: var(--light-gray);
+    }
+
+    .blog-title {
+      font-size: 24px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+      transition: color 0.2s ease;
+    }
+
+    .blog-card:hover .blog-title {
+      color: var(--rose);
+    }
+
+    .btn-text {
+      color: var(--rose);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Instagram Strip */
+    .instagram-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .insta-item {
+      aspect-ratio: 1;
+      background: var(--blush);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      opacity: 0.9;
+      transition: opacity 0.3s ease;
+      cursor: pointer;
+    }
+
+    .insta-item:hover {
+      opacity: 1;
+    }
+    
+    .insta-handle {
+      display: block;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    
+    .insta-handle:hover {
+      color: var(--rose);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--graphite);
+      color: var(--light-gray);
+      padding: var(--space-2xl) 0 var(--space-md);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .footer-logo {
+      color: var(--cream);
+      margin-bottom: var(--space-md);
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      margin-bottom: var(--space-md);
+      line-height: 1.5;
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 16px;
+      margin-bottom: var(--space-lg);
+    }
+    
+    .footer-social a {
+      color: white;
+      transition: color 0.2s ease;
+    }
+    
+    .footer-social a:hover {
+      color: var(--rose);
+    }
+
+    .footer-payments-badges {
+      display: flex;
+      gap: 8px;
+    }
+
+    .payment-badge {
+      background: white;
+      color: var(--graphite);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      margin-bottom: var(--space-md);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .hero { min-height: 70vh; }
+      .hero-title { font-size: 48px; }
+      .hero-content { padding: var(--space-lg); }
+      .consultation-block { flex-direction: column; }
+      .consultation-text, .consultation-visual { width: 100%; }
+      .consultation-visual { height: 320px; }
+      .footer-grid { grid-template-columns: 1fr 1fr 1fr; gap: var(--space-xl); }
+      .footer-col.brand-col { grid-column: span 3; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); margin-bottom: var(--space-md); }
+    }
+
+    @media (max-width: 768px) {
+      .header-main { padding: var(--space-sm) var(--space-md); }
+      .nav-links { display: none; }
+      .hero { flex-direction: column; min-height: auto; }
+      .hero-image-area { width: 100%; height: 400px; }
+      .hero-content { width: 100%; padding: var(--space-xl) var(--space-md); align-items: center; text-align: center; }
+      .hero-title { white-space: normal; }
+      .hero-actions { justify-content: center; }
+      .trust-badges { justify-content: center; }
+      .benefits-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-xl) var(--space-sm); }
+      .reviews-grid, .blog-grid { grid-template-columns: 1fr; }
+      .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-col.brand-col { grid-column: span 1; }
+      .section-title { font-size: 32px; }
+      .footer-bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-main">
+      <a href="#" class="brand-logo header-logo">
+        <span class="main-text">CANDYBODY</span>
+        <span class="sub-text">SHOP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#">Каталог</a>
+        <a href="#">Про нас</a>
+        <a href="#">Бонуси</a>
+        <a href="#">Блог</a>
+        <a href="#">Контакти</a>
+      </nav>
+      <div class="header-icons">
+        <button class="icon-btn" aria-label="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        </button>
+        <button class="icon-btn" aria-label="Wishlist">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+        </button>
+        <button class="icon-btn" aria-label="Account">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        </button>
+        <button class="icon-btn" aria-label="Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 01-8 0"></path></svg>
+          <span class="cart-badge">2</span>
+        </button>
+      </div>
+    </div>
+    <div class="header-strip">
+      <a href="#" class="strip-pill">Бренди</a>
+      <a href="#" class="strip-pill active">Новинки</a>
+      <a href="#" class="strip-pill">Обличчя</a>
+      <a href="#" class="strip-pill">Волосся</a>
+      <a href="#" class="strip-pill">Тіло</a>
+      <a href="#" class="strip-pill">Набори</a>
+      <a href="#" class="strip-pill">Міні версії</a>
+      <a href="#" class="strip-pill">Для нього</a>
+      <a href="#" class="strip-pill">Парфумерія</a>
+      <a href="#" class="strip-pill">Гаджети</a>
+      <a href="#" class="strip-pill" style="color: var(--rose);">Знижки</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Block -->
+    <section class="hero">
+      <div class="hero-image-area">
+        <span class="display-font">lifestyle photo</span>
+      </div>
+      <div class="hero-content">
+        <h1 class="hero-title display-font">Твій ритуал<br>догляду</h1>
+        <p class="hero-subtitle">Оригінальна косметика для обличчя, волосся і тіла. Корейський і професійний догляд з доставкою по Україні.</p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">Знижки та акції</a>
+          <a href="#" class="btn-secondary">Підібрати догляд</a>
+        </div>
+        <div class="trust-badges">
+          <span>✓ Оригінальна косметика</span>
+          <span>✓ Доставка від 2000 грн</span>
+          <span>✓ Накопичувальна знижка</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      
+      <!-- Category Cards -->
+      <section class="section-spacing">
+        <h2 class="section-title display-font" style="margin-bottom: var(--space-lg);">Що вас цікавить?</h2>
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-bg"></div>
+            <div class="category-overlay"></div>
+            <span class="category-label display-font">Обличчя</span>
+          </div>
+          <div class="category-card">
+            <div class="category-bg"></div>
+            <div class="category-overlay"></div>
+            <span class="category-label display-font">Волосся</span>
+          </div>
+          <div class="category-card">
+            <div class="category-bg"></div>
+            <div class="category-overlay"></div>
+            <span class="category-label display-font">Тіло</span>
+          </div>
+          <div class="category-card">
+            <div class="category-bg"></div>
+            <div class="category-overlay"></div>
+            <span class="category-label display-font">Набори</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- New Arrivals -->
+      <section style="margin-bottom: var(--space-2xl);">
+        <div class="section-header">
+          <h2 class="section-title display-font">Новинки</h2>
+          <a href="#" class="link-more">Дивитись всі →</a>
+        </div>
+        <div class="product-scroller">
+          
+          <div class="product-card">
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">PURITO</span>
+            <h3 class="product-name">Очищувальна пінка з центелою Centella Green Level</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(4.8)</span></div>
+            <div class="product-footer">
+              <span class="product-price">550 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">COSRX</span>
+            <h3 class="product-name">Есенція з муцином равлика Advanced Snail 96 Mucin</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(4.9)</span></div>
+            <div class="product-footer">
+              <span class="product-price">890 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">Round Lab</span>
+            <h3 class="product-name">Тонер з екстрактом березового соку Birch Juice</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(5.0)</span></div>
+            <div class="product-footer">
+              <span class="product-price">680 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">BEAUTY OF JOSEON</span>
+            <h3 class="product-name">Сонцезахисний крем Relief Sun: Rice + Probiotics</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(4.7)</span></div>
+            <div class="product-footer">
+              <span class="product-price">720 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">LANEIGE</span>
+            <h3 class="product-name">Нічна маска для губ Lip Sleeping Mask Berry</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(4.8)</span></div>
+            <div class="product-footer">
+              <span class="product-price">650 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- Bestsellers -->
+      <section style="margin-bottom: var(--space-2xl);">
+        <div class="section-header">
+          <h2 class="section-title display-font">Бестселери</h2>
+          <a href="#" class="link-more">Дивитись всі →</a>
+        </div>
+        <div class="product-scroller">
+          
+          <div class="product-card">
+            <span class="badge-hit">🔥 Хіт</span>
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">SKIN1004</span>
+            <h3 class="product-name">Заспокійлива ампула Madagascar Centella Ampoule</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(4.9)</span></div>
+            <div class="product-footer">
+              <span class="product-price">640 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <span class="badge-hit">🔥 Хіт</span>
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">ANUA</span>
+            <h3 class="product-name">Тонер з екстрактом хауттюйнії Heartleaf 77%</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(4.8)</span></div>
+            <div class="product-footer">
+              <span class="product-price">790 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+             <span class="badge-hit">🔥 Хіт</span>
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">Dr. Ceuracle</span>
+            <h3 class="product-name">Есенція комбучі Vegan Kombucha Tea Essence</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(5.0)</span></div>
+            <div class="product-footer">
+              <span class="product-price">1250 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+          
+           <div class="product-card">
+            <span class="badge-hit">🔥 Хіт</span>
+            <button class="btn-wishlist">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78v0z"></path></svg>
+            </button>
+            <div class="product-image-container">
+              <span class="display-font">product photo</span>
+            </div>
+            <span class="product-brand">COSRX</span>
+            <h3 class="product-name">Патчі від прищів Acne Pimple Master Patch</h3>
+            <div class="product-rating">★★★★★ <span style="color: var(--light-gray);">(5.0)</span></div>
+            <div class="product-footer">
+              <span class="product-price">180 грн</span>
+              <button class="btn-cart">В кошик</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consultation Block -->
+      <section class="consultation-block">
+        <div class="consultation-text">
+          <span class="consultation-eyebrow">Безкоштовна консультація</span>
+          <h2 class="consultation-title display-font">Не знаєш з чого<br>почати?</h2>
+          <p class="consultation-desc">Наші б'юті-консультанти допоможуть підібрати індивідуальний догляд для твоєї шкіри. Безкоштовно і без зобов'язань.</p>
+          <div>
+            <button class="btn-primary">Підібрати догляд</button>
+          </div>
+        </div>
+        <div class="consultation-visual">
+          <span class="display-font">illustration</span>
+        </div>
+      </section>
+
+      <!-- Popular Brands -->
+      <section class="section-spacing">
+        <h2 class="section-title display-font" style="margin-bottom: var(--space-lg);">Популярні бренди</h2>
+        <div class="brands-scroller">
+          <a href="#" class="brand-card">COSRX</a>
+          <a href="#" class="brand-card">ANUA</a>
+          <a href="#" class="brand-card">LANEIGE</a>
+          <a href="#" class="brand-card">PURITO</a>
+          <a href="#" class="brand-card">ROUND LAB</a>
+          <a href="#" class="brand-card">SKIN1004</a>
+          <a href="#" class="brand-card" style="font-size: 11px;">BEAUTY OF JOSEON</a>
+          <a href="#" class="brand-card">Dr. Ceuracle</a>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Why CandyBodyShop -->
+    <section class="benefits-wrapper">
+      <div class="container">
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-icon">🌿</div>
+            <h4 class="benefit-title">Оригінальна косметика</h4>
+            <p class="benefit-desc">Тільки сертифікована продукція від офіційних постачальників</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🚀</div>
+            <h4 class="benefit-title">Швидка доставка</h4>
+            <p class="benefit-desc">Відправка в день замовлення, Нова Пошта по всій Україні</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🎁</div>
+            <h4 class="benefit-title">Подарунки та бонуси</h4>
+            <p class="benefit-desc">Накопичувальна система знижок і сюрпризи до кожного замовлення</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">💬</div>
+            <h4 class="benefit-title">Консультація</h4>
+            <p class="benefit-desc">Допомагаємо обрати догляд під твій тип шкіри безкоштовно</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      
+      <!-- Reviews -->
+      <section class="section-spacing">
+        <h2 class="section-title display-font" style="margin-bottom: var(--space-lg);">Відгуки клієнтів</h2>
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Ідеально підійшов для моєї чутливої шкіри. Крем від Beauty of Joseon просто знахідка на літо! Обличчя не жирніє і виглядає сяючим."</p>
+            <div class="review-user">
+              <div class="user-avatar">ОМ</div>
+              <span class="user-name">Олена М.</span>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Швидка доставка і неймовірно милі пробники в подарунок. Дуже задоволена сервісом магазину, замовлятиму ще обов'язково!"</p>
+            <div class="review-user">
+              <div class="user-avatar">АК</div>
+              <span class="user-name">Анна К.</span>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p class="review-text">"Сироватка з вітаміном С дійсно працює, тон обличчя став набагато рівнішим і свіжим. Дуже вдячна за професійну консультацію."</p>
+            <div class="review-user">
+              <div class="user-avatar">МВ</div>
+              <span class="user-name">Марина В.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section style="margin-bottom: var(--space-2xl);">
+        <h2 class="section-title display-font" style="margin-bottom: var(--space-lg);">Корисні статті</h2>
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div class="blog-image"></div>
+            <div class="blog-meta">
+              <span class="blog-tag">Догляд</span>
+              <span class="blog-date">10 Травня, 2026</span>
+            </div>
+            <h3 class="blog-title display-font">Як правильно визначити свій тип шкіри?</h3>
+            <a href="#" class="btn-text">Читати →</a>
+          </article>
+          <article class="blog-card">
+            <div class="blog-image"></div>
+            <div class="blog-meta">
+              <span class="blog-tag">Добірки</span>
+              <span class="blog-date">28 Квітня, 2026</span>
+            </div>
+            <h3 class="blog-title display-font">Топ-5 SPF кремів з легкою текстурою на літо</h3>
+            <a href="#" class="btn-text">Читати →</a>
+          </article>
+          <article class="blog-card">
+            <div class="blog-image"></div>
+            <div class="blog-meta">
+              <span class="blog-tag">Інгредієнти</span>
+              <span class="blog-date">15 Квітня, 2026</span>
+            </div>
+            <h3 class="blog-title display-font">Що таке пептиди і чому вони потрібні шкірі</h3>
+            <a href="#" class="btn-text">Читати →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Instagram Gallery -->
+      <section style="margin-bottom: var(--space-xl);">
+        <h2 class="section-title display-font" style="margin-bottom: var(--space-lg); text-align: center;">Наш Instagram</h2>
+        <div class="instagram-grid">
+          <div class="insta-item">♡</div>
+          <div class="insta-item">♡</div>
+          <div class="insta-item">♡</div>
+          <div class="insta-item">♡</div>
+          <div class="insta-item">♡</div>
+          <div class="insta-item">♡</div>
+        </div>
+        <a href="#" class="insta-handle">@candybodyshop</a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <a href="#" class="brand-logo footer-logo">
+            <span class="main-text">CANDYBODY</span>
+            <span class="sub-text">SHOP</span>
+          </a>
+          <p class="footer-tagline">Мультибрендовий магазин доглядової косметики.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"></path></svg>
+            </a>
+            <a href="#" aria-label="Telegram">
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </a>
+          </div>
+          <div class="footer-payments-badges">
+            <span class="payment-badge">Visa</span>
+            <span class="payment-badge">Mastercard</span>
+            <span class="payment-badge">Apple Pay</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Каталог</h4>
+          <div class="footer-links">
+            <a href="#">Новинки</a>
+            <a href="#">Знижки</a>
+            <a href="#">Бренди</a>
+            <a href="#">Обличчя</a>
+            <a href="#">Волосся</a>
+            <a href="#">Тіло</a>
+            <a href="#">Парфумерія</a>
+            <a href="#">Гаджети</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Покупцям</h4>
+          <div class="footer-links">
+            <a href="#">Оплата і доставка</a>
+            <a href="#">Обмін та повернення</a>
+            <a href="#">Накопичувальна знижка</a>
+            <a href="#">Подарунковий сертифікат</a>
+            <a href="#">Відгуки</a>
+            <a href="#">FAQ</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Компанія</h4>
+          <div class="footer-links">
+            <a href="#">Про нас</a>
+            <a href="#">Блог</a>
+            <a href="#">Контакти</a>
+            <a href="#">Підібрати догляд</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Контакти</h4>
+          <div class="footer-links">
+            <a href="#">Telegram</a>
+            <a href="#">hello@candybodyshop.ua</a>
+            <a href="#">+380 (099) 123 45 67</a>
+            <span style="font-size: 14px; margin-top: 8px;">Пн–Нд: 10:00 - 20:00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CandyBodyShop</span>
+        <div style="display: flex; gap: var(--space-md);">
+          <a href="#">Угода користувача</a>
+          <a href="#">Політика конфіденційності</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal JS for smooth scrolling behavior on links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
